@@ -27,7 +27,6 @@ export function groupBy(arr, keyOrFn) {
     throw new TypeError("arr must be an array");
   }
   const map = new Map();
-  const result = {};
   for (let i of arr) {
     const item = i;
     let key;
@@ -44,8 +43,5 @@ export function groupBy(arr, keyOrFn) {
     map.get(key).push(item);
   }
 
-  for (const [key, value] of map) {
-    result[key] = value;
-  }
-  return result;
+  return Object.fromEntries(map);
 }

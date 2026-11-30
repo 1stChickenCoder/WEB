@@ -46,9 +46,19 @@
 
 - Bài 06 (`+=` vs `join`): `join` có thể sử dụng với string nối giữa các phần tử. Khi chạy trong vòng lặp, nếu sử dụng `+=` thì sẽ phải cấp phát bộ nhớ liên tục cho từng lần; `join` thì gom vào một mảng và cấp phát bộ nhớ cho một lần.
 
-- Bài 07 (khi nào đệ quy gây stack overflow): khi không có điều kiện dừng hoặc đệ quy vào quá sâu. Khi đó nên dùng vòng lặp
+- Bài 07 (khi nào đệ quy gây stack overflow): mỗi lần gọi hàm sẽ đẩy một
+  stack frame lên call stack, và frame đó chỉ được giải phóng khi hàm return.
+  Stack overflow xảy ra khi:
+  - không có điều kiện dừng, hoặc điều kiện dừng không bao giờ đạt tới
+    (ví dụ quên giảm n, hoặc gặp dữ liệu có vòng lặp như cây có tham chiếu ngược);
+  - có điều kiện dừng nhưng đệ quy quá sâu so với giới hạn stack
+    (V8 thường chịu được khoảng vài nghìn đến vài chục nghìn frame, tùy kích thước
+    frame), ví dụ duyệt một linked list 100k phần tử bằng đệ quy.
 
-- Bài 08 (vì sao React chỉ so sánh nông):
+- Bài 08 (vì sao React chỉ so sánh nông): React so sánh từng prop/state/dependency
+  bằng `Object.is` => Rẻ: mỗi key là một phép so sánh O(1). So sánh sâu tốn thời gian tỉ lệ với
+  kích thước dữ liệu và chạy ở mỗi lần render, có khi còn tốn hơn cả việc
+  render lại.
 
 ## Chỗ tôi bị bí & cách tôi gỡ
 

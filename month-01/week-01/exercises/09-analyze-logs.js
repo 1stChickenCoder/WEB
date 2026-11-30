@@ -38,19 +38,6 @@
 
 import { groupBy } from "./03-group-by.js";
 
-const samples = [
-  "2026-11-10T08:00:01Z GET /api/users?page=2 200 120ms",
-  "2026-11-10T08:00:02Z GET /api/users 200 80ms",
-  "2026-11-10T08:00:03Z POST /api/login 401 30ms",
-  "2026-11-10T08:00:04Z GET /api/products 500 900ms",
-  "dòng rác không đúng định dạng",
-  "2026-11-10T08:00:05Z GET /api/products   200   100ms",
-  "2026-11-10T08:00:06Z FETCH /api/users 200 10ms",
-  "2026-11-10T08:00:07Z GET /api/orders 200 abcms",
-  "2026-11-10T08:00:08Z DELETE /api/users/7 204 50ms",
-  "2026-11-10T08:00:09Z GET /api/users 503 900ms",
-];
-
 // Helpers
 const splitComponents = (line) => {
   const parts = line.trim().split(/\s+/);
@@ -157,7 +144,7 @@ export function analyzeLogs(samples) {
   results.slowest =
     total !== 0
       ? {
-          path: slowestPath.split("?")[0],
+          path: stripQuery(slowestPath),
           durationMs: slowestDuration,
         }
       : null;
