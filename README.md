@@ -3,7 +3,8 @@
 Repo này là "lớp học" của chúng ta: lộ trình, tài liệu, bài tập và bài nộp đều ở đây.
 
 - 📍 **Lộ trình đầy đủ:** [ROADMAP.md](./ROADMAP.md)
-- 📚 **Tuần hiện tại:** [Tuần 1: Tư duy viết hàm, mảng/chuỗi, Big-O](./month-01/week-01/README.md)
+- 📚 **Tuần hiện tại:** [Tuần 2: Scope, Closure, `this` & Higher-Order Function](./month-01/week-02/README.md)
+- ✅ Đã xong: [Tuần 1: Tư duy viết hàm, mảng/chuỗi, Big-O](./month-01/week-01/README.md)
 
 ## Cấu trúc repo
 
